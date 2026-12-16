@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { WEB_AUTH_PROVIDERS, type WebAuthProvider } from "@/lib/auth/providers";
+import { isSafeNextPath } from "@/lib/auth/redirect";
 import { getUser } from "@/lib/auth/session";
 
 // Minimal, unstyled sign-in test page. Not linked from anywhere, not in the
@@ -26,10 +27,13 @@ const ERROR_MESSAGES: Record<string, string> = {
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string | string[] }>;
+  searchParams: Promise<{ error?: string | string[]; next?: string | string[] }>;
 }) {
-  const { error } = await searchParams;
+  const { error, next } = await searchParams;
   const errorKey = typeof error === "string" ? error : undefined;
+  // Passed on to /auth/login only if it is a safe same-site path; otherwise ignored.
+  const nextQuery =
+    typeof next === "string" && isSafeNextPath(next) ? `&next=${encodeURIComponent(next)}` : "";
   const user = await getUser();
   const providers = Object.keys(WEB_AUTH_PROVIDERS) as WebAuthProvider[];
 
@@ -52,7 +56,7 @@ export default async function LoginPage({
         <ul>
           {providers.map((provider) => (
             <li key={provider}>
-              <a href={`/auth/login?provider=${provider}`}>
+              <a href={`/auth/login?provider=${provider}${nextQuery}`}>
                 Continue with {WEB_AUTH_PROVIDERS[provider].label}
               </a>
             </li>

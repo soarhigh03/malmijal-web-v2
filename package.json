@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "seo:check": "node scripts/check-sitemap.mjs"
+    "seo:check": "node scripts/check-sitemap.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"tests/*.test.ts\""
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
