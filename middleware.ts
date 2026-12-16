@@ -2,11 +2,12 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabasePublicEnv, supabaseCookieOptions } from "@/lib/supabase/env";
 
-// Refreshes the Supabase session cookie on auth routes only.
+// Refreshes the Supabase session cookie on auth and signed-in routes only.
 //
-// The matcher is limited to /login and /auth/*, so marketing pages, the blog
-// and legal pages never run this and stay statically rendered and cached. Add
-// future signed-in routes (e.g. the web diagnosis) to the matcher.
+// The matcher is limited to /login, /auth/* and the web diagnosis (page and
+// API), so marketing pages, the blog and legal pages never run this and stay
+// statically rendered and cached. It only refreshes the session; access and
+// the WEB_DIAGNOSIS_PAGE_ENABLED flag are checked by the routes themselves.
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
 
@@ -42,5 +43,11 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/login", "/auth/:path*"],
+  matcher: [
+    "/login",
+    "/auth/:path*",
+    "/diagnosis",
+    "/diagnosis/:path*",
+    "/api/diagnosis/:path*",
+  ],
 };

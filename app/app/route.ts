@@ -7,6 +7,14 @@ import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/store-links";
 // without a UA fall back to /download.
 
 const SRC_PATTERN = /^[a-z0-9_-]{1,40}$/;
+// Play referrer utm_medium. Anything not listed falls back to "qr", so existing
+// QR links (which send no medium) are unchanged.
+const MEDIUMS = ["qr", "web"] as const;
+const DEFAULT_MEDIUM = "qr";
+
+function pickMedium(raw: string | null): string {
+  return raw && (MEDIUMS as readonly string[]).includes(raw) ? raw : DEFAULT_MEDIUM;
+}
 
 function withQuery(base: string, query: string): string {
   return `${base}${base.includes("?") ? "&" : "?"}${query}`;
@@ -29,6 +37,7 @@ export function GET(request: NextRequest): Response {
   const userAgent = request.headers.get("user-agent") ?? "";
   const rawSrc = request.nextUrl.searchParams.get("src");
   const src = rawSrc && SRC_PATTERN.test(rawSrc) ? rawSrc : null;
+  const medium = pickMedium(request.nextUrl.searchParams.get("medium"));
 
   if (/iPhone|iPad|iPod/i.test(userAgent)) {
     const providerToken = process.env.APPSTORE_PROVIDER_TOKEN;
@@ -45,7 +54,7 @@ export function GET(request: NextRequest): Response {
 
   if (/Android/i.test(userAgent)) {
     if (src) {
-      const referrer = encodeURIComponent(`utm_source=${src}&utm_medium=qr`);
+      const referrer = encodeURIComponent(`utm_source=${src}&utm_medium=${medium}`);
       return redirect(withQuery(PLAY_STORE_URL, `referrer=${referrer}`));
     }
     return redirect(PLAY_STORE_URL);
