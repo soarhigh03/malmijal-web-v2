@@ -1,7 +1,7 @@
 ---
 title: "말미잘 개인정보 처리방침"
-effectiveDate: "2026-12-31"
-updatedAt: "2026-12-31"
+effectiveDate: "2027-01-03"
+updatedAt: "2027-01-03"
 ---
 
 ## 개인정보 처리방침
@@ -59,6 +59,7 @@ updatedAt: "2026-12-31"
 | Google LLC (미국) — Google Analytics | 앱 내 행동 이벤트, 디바이스 정보, 앱 인스턴스 식별자 | 서비스 이용 통계 분석 | https://policies.google.com/privacy |
 | Cloudflare, Inc. (미국) | 음성 녹음 파일 | 음성 파일 저장 | https://www.cloudflare.com/privacypolicy/ |
 | Fly.io, Inc. (미국, 서버 위치: 일본) | 계정 식별 정보, 음성 녹음 파일, 음성 전사 텍스트, 실전연습에 입력하거나 첨부한 내용 | 분석 서버 운영 | https://fly.io/legal/privacy-policy/ |
+| Amazon Web Services, Inc. (미국, 서버 위치: 일본) | 계정 식별 정보, 음성 녹음 파일, 음성 전사 텍스트, 실전연습에 입력하거나 첨부한 내용 | 분석 서버 운영 | https://aws.amazon.com/privacy/ |
 | Plus Five Five, Inc. (Resend) (미국) | 이메일 주소 | 서비스 안내 이메일 발송 | https://resend.com/legal/privacy-policy |
 | Meta Platforms, Inc. (미국) | 앱 이용 이벤트, 기기 정보 | 광고 성과 측정 | https://www.facebook.com/privacy/policy/ |
 
@@ -109,7 +110,7 @@ OpenAI와 Groq는 말미잘과 동등한 수준의 데이터 보호 정책을 �
 
 본 개인정보 처리방침은 어떠한 사유로든 수시로 업데이트될 수 있습니다. 서비스 제공자는 본 페이지에 새로운 개인정보 처리방침을 게시함으로써 변경 사항을 이용자에게 고지합니다. 이용자는 본 개인정보 처리방침을 정기적으로 확인할 것이 권장되며, 변경 이후의 지속적인 이용은 모든 변경 사항에 대한 승인으로 간주됩니다.
 
-본 개인정보 처리방침은 2026년 12월 31일부터 시행됩니다. (최초 시행: 2026년 5월 24일, 이전 개정: 2026년 10월 2일)
+본 개인정보 처리방침은 2027년 1월 3일부터 시행됩니다. (최초 시행: 2026년 5월 24일, 이전 개정: 2026년 10월 2일, 2026년 12월 31일)
 
 ### 이용자의 동의
 
